@@ -3,7 +3,7 @@
   "name": "ダイニングチェア",
   "category": "家具",
   "build": "chair",
-  "basePrice": 38000,
+  "basePrice": 59400,
   "priceLabel": "ダイニングチェア（サイド）",
   "partsMapScale": 30,
   "shadow": [
@@ -163,7 +163,7 @@
       "id": "side",
       "name": "サイドチェア",
       "size": "幅44×奥行42cm",
-      "basePrice": 38000,
+      "basePrice": 59400,
       "priceLabel": "ダイニングチェア（サイド）",
       "icon": "M12 4 V36 M28 4 V36 M12 20 H28 M12 4 H28 M10 20 H30",
       "buildOpts": {
@@ -174,7 +174,7 @@
       "id": "arm",
       "name": "アームチェア",
       "size": "幅44×奥行42cm",
-      "basePrice": 52000,
+      "basePrice": 82500,
       "priceLabel": "ダイニングチェア（アーム）",
       "icon": "M12 4 V36 M28 4 V36 M12 20 H28 M12 4 H28 M8 14 H14 M26 14 H32 M8 14 V36 M32 14 V36",
       "buildOpts": {

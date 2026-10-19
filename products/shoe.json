@@ -3,7 +3,7 @@
   "id": "shoe",
   "name": "ランニングスニーカー",
   "category": "靴",
-  "basePrice": 12800,
+  "basePrice": 16500,
   "model": "assets/models/shoe_original.glb",
   "partsMap": "assets/textures/shoe_parts.png",
   "partsMapScale": 30,
@@ -205,7 +205,7 @@
     "facing": "back",
     "label": "かかとの刺しゅう",
     "maxLength": 8,
-    "price": 800,
+    "price": 1500,
     "fonts": [
       {
         "id": "gothic",

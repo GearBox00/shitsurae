@@ -3,7 +3,7 @@
   "name": "トートバッグ",
   "category": "雑貨",
   "build": "tote",
-  "basePrice": 6800,
+  "basePrice": 13200,
   "priceLabel": "トートバッグ（A4）",
   "partsMapScale": 30,
   "shadow": [
@@ -222,7 +222,7 @@
       "id": "s",
       "name": "小さめ",
       "size": "幅28×高さ26×まち10cm",
-      "basePrice": 4800,
+      "basePrice": 9900,
       "priceLabel": "トートバッグ（小さめ）",
       "icon": "M10 16 H30 V34 H10 Z M15 16 Q20 6 25 16",
       "buildOpts": {
@@ -236,7 +236,7 @@
       "id": "a4",
       "name": "A4",
       "size": "幅36×高さ38×まち12cm",
-      "basePrice": 6800,
+      "basePrice": 13200,
       "priceLabel": "トートバッグ（A4）",
       "icon": "M9 13 H31 V36 H9 Z M14 13 Q20 3 26 13",
       "buildOpts": {
@@ -250,7 +250,7 @@
       "id": "l",
       "name": "大きめ",
       "size": "幅44×高さ40×まち16cm",
-      "basePrice": 8800,
+      "basePrice": 16500,
       "priceLabel": "トートバッグ（大きめ）",
       "icon": "M6 14 H34 V36 H6 Z M13 14 Q20 3 27 14",
       "buildOpts": {

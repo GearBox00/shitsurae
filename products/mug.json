@@ -231,7 +231,7 @@
     "label": "名入れ（焼き付け）",
     "placeholder": "例: Haru",
     "maxLength": 10,
-    "price": 1000,
+    "price": 660,
     "depth": 0.6,
     "fonts": [
       {

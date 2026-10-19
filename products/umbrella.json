@@ -3,7 +3,7 @@
   "name": "長傘",
   "category": "雑貨",
   "build": "umbrella",
-  "basePrice": 12800,
+  "basePrice": 19800,
   "priceLabel": "長傘（12本骨）",
   "partsMapScale": 30,
   "shadow": [
@@ -210,7 +210,7 @@
       "id": "rib8",
       "name": "8本骨",
       "size": "親骨60cm",
-      "basePrice": 9800,
+      "basePrice": 15400,
       "priceLabel": "長傘（8本骨）",
       "icon": "M4 22 Q20 2 36 22 Z M20 22 V34 Q20 37 23 37",
       "buildOpts": {
@@ -221,7 +221,7 @@
       "id": "rib12",
       "name": "12本骨",
       "size": "親骨60cm",
-      "basePrice": 12800,
+      "basePrice": 19800,
       "priceLabel": "長傘（12本骨）",
       "icon": "M4 22 Q20 2 36 22 Z M20 22 V34 Q20 37 23 37",
       "buildOpts": {
@@ -232,7 +232,7 @@
       "id": "rib16",
       "name": "16本骨",
       "size": "親骨60cm",
-      "basePrice": 16800,
+      "basePrice": 26400,
       "priceLabel": "長傘（16本骨）",
       "icon": "M4 22 Q20 2 36 22 Z M20 22 V34 Q20 37 23 37",
       "buildOpts": {
