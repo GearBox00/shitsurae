@@ -7,7 +7,7 @@
   "model": "assets/models/shoe_original.glb",
   "partsMap": "assets/textures/shoe_parts.png",
   "partsMapScale": 30,
-  "detailMap": "assets/textures/shoe_detail.png",
+  "detailMap": "assets/textures/shoe_detail.jpg",
   "credit": "靴の3Dモデル: Shopify「Materials Variants Shoe」(CC BY 4.0) を部品分けして使用",
   "palettes": {
     "fabric": [
