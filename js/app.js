@@ -922,7 +922,13 @@ async function main() {
   $('orderBtn').addEventListener('click', openOrder);
   $('qtyInput').addEventListener('input', updateOrderTotal);
   $('submitBtn').addEventListener('click', submitOrder);
-  $('printBtn').addEventListener('click', () => window.print());
+  // 印刷する発注書には番号と発行日を載せる（ブラウザのメニューから印刷した場合も同じ）
+  const fillPrintMeta = () => {
+    const d = new Date();
+    $('printMeta').textContent = `${$('slipNo').textContent}　発行日 ${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`;
+  };
+  window.addEventListener('beforeprint', fillPrintMeta);
+  $('printBtn').addEventListener('click', () => { fillPrintMeta(); window.print(); });
   $('doneClose').addEventListener('click', () => $('doneDlg').close());
 
   renderSaved();
