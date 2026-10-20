@@ -4,7 +4,7 @@ import { store, yen, newOrderNo, safeImg } from './store.js';
 import { buildVessel, sanitizeShape, sampleDefects, crackLength, distToCrack, floorOf, CHIP_SCALE, chipOf, sanitizePlan, planChipCount, planSpan } from './vessel.js';
 import { openPhotoShape } from './photo-shape.js';
 import { openPlanShape } from './plan-shape.js';
-import { buildItem } from './items.js';
+import { buildItem, preloadItem } from './items.js';
 import { openAR } from './ar.js';
 import { track } from './track.js';
 
@@ -21,7 +21,7 @@ function defaultState() {
   const colors = {};
   P.parts.forEach(pt => { colors[pt.id] = pt.default; });
   const material = P.defaultMaterial || Object.keys(P.materials)[0];
-  const s = { colors, material, text: { value: '', font: P.text?.fonts[0].id, color: P.text?.colors[0].hex } };
+  const s = { colors, material, text: { value: P.text?.default || '', font: P.text?.fonts[0].id, color: P.text?.colors[0].hex } };
   if (P.variants) s.variant = P.defaultVariant || P.variants[0].id;
   if (P.aging) s.age = 0;
   // 形に関わる選択肢（傘の柄・手元の形、指輪の幅など）。商品設定の options の default から始める
@@ -118,9 +118,27 @@ function normalizeProduct(p) {
   return p;
 }
 
+// 色の候補。表札の板のように「素材」の選択肢で候補が変わる部位は paletteBy で切り替える
+//   "paletteBy": { "option": "mat", "map": { "stone": "stone", "wood": "wood" } }
+function palOf(pt, st = state) {
+  if (!pt.paletteBy) return P.palettes[pt.palette];
+  const o = P.options.find(o => o.id === pt.paletteBy.option);
+  return P.palettes[pt.paletteBy.map[st?.options?.[o.id] ?? o.default ?? o.choices[0].id]];
+}
+const allPals = pt => (pt.paletteBy ? Object.values(pt.paletteBy.map).map(k => P.palettes[k]) : [P.palettes[pt.palette]]);
+// 素材を変えて、今の色が新しい候補に無くなったときは、その素材の最初の色にする
+function fitColors(st) {
+  P.parts.forEach(pt => {
+    if (!pt.paletteBy) return;
+    const pal = palOf(pt, st);
+    if (!pal.some(c => c.id === st.colors[pt.id])) st.colors[pt.id] = pal[0].id;
+  });
+}
+
 function colorOf(part, value) {
   if (value?.startsWith('#')) return { hex: value, name: '好きな色 ' + value.toUpperCase(), custom: true, price: 0 };
-  const c = P.palettes[part.palette].find(c => c.id === value) || P.palettes[part.palette][0];
+  // 配色見本の点は、別の素材の色でも描けるよう、すべての候補から探す
+  const c = palOf(part).find(c => c.id === value) || allPals(part).flat().find(c => c.id === value) || palOf(part)[0];
   return { hex: c.hex, name: c.name, custom: false, metal: c.metal || 0, roughMul: c.roughMul || 1, price: c.price || 0,
     under: c.under, aged: c.aged, underName: c.underName };
 }
@@ -143,7 +161,7 @@ function price() {
   (P.options || []).forEach(o => { const c = choiceOf(o); if (c.price) lines.push({ label: `${o.label}: ${c.name}`, amount: c.price }); });
   const customs = P.parts.filter(pt => colorOf(pt, state.colors[pt.id]).custom);
   if (customs.length && P.customColor) lines.push({ label: `好きな色 ×${customs.length}`, amount: customs.length * P.customColor.price });
-  if (P.text && state.text.value) lines.push({ label: P.text.label, amount: P.text.price });
+  if (P.text && state.text.value && P.text.price) lines.push({ label: P.text.label, amount: P.text.price });   // 表札のように文字代が本体に含まれる商品は行を出さない
   // なぞった割れと欠けが、基本料金に含まれる数より多いときの追加料金
   const dp = eff().defectPricing;
   if (dp && state.defects) {
@@ -190,7 +208,7 @@ function sanitize(obj) {
   P.parts.forEach(pt => {
     const v = obj.colors?.[pt.id];
     if (typeof v !== 'string') return;
-    if ((P.customColor && /^#[0-9a-f]{6}$/i.test(v)) || P.palettes[pt.palette].some(c => c.id === v)) s.colors[pt.id] = v;
+    if ((P.customColor && /^#[0-9a-f]{6}$/i.test(v)) || allPals(pt).some(pal => pal.some(c => c.id === v))) s.colors[pt.id] = v;
   });
   if (P.materials[obj.material]) s.material = obj.material;
   if (P.variants?.some(v => v.id === obj.variant)) s.variant = obj.variant;
@@ -213,6 +231,7 @@ function sanitize(obj) {
 // ---------- 反映 ----------
 let textTimer, loadedKey, paintedKey, modelQueue = Promise.resolve();
 function apply() {
+  fitColors(state);
   // 器の種類が変わったときだけ、3Dモデルを読み込み直す（連続で押されても順番に処理する）
   modelQueue = modelQueue.then(syncModel).then(applyLooks).catch(e => {
     console.error(e);
@@ -392,7 +411,7 @@ function partEditor(pt, current) {
   sw.className = 'swatches';
   sw.setAttribute('role', 'radiogroup');
   sw.setAttribute('aria-label', pt.name + 'の色');
-  P.palettes[pt.palette].forEach(col => {
+  palOf(pt).forEach(col => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'sw';
@@ -407,7 +426,7 @@ function partEditor(pt, current) {
   });
   box.appendChild(sw);
   // 追加料金のある色は、名前と金額を書き出す
-  const paid = P.palettes[pt.palette].filter(c => c.price);
+  const paid = palOf(pt).filter(c => c.price);
   if (paid.length) {
     const n = document.createElement('p');
     n.className = 'note';
@@ -631,6 +650,7 @@ async function main() {
     const res = await fetch(`products/${productId}.json`);
     if (!res.ok) throw new Error('商品が見つかりません');
     P = normalizeProduct(await res.json());
+    if (P.build) await preloadItem(P.build);   // ソファのように3Dファイルを元にする商品は、先に読み込んでおく
   } catch (e) {
     $('loading').textContent = '商品の設定を読み込めませんでした。トップに戻って選び直してください。';
     return;
@@ -843,6 +863,7 @@ async function main() {
     b.innerHTML = `<span class="preset-dots">${dots}</span>${esc(pr.name)}`;
     b.addEventListener('click', () => commit(s => {
       Object.assign(s.colors, pr.colors); s.material = pr.material;
+      if (pr.options && s.options) Object.assign(s.options, pr.options);   // 表札の素材など、形に関わる選択肢も見本に合わせる
       if (P.aging && typeof pr.age === 'number') s.age = pr.age;
     }));
     $('presets').appendChild(b);
@@ -900,7 +921,7 @@ async function main() {
   $('resetBtn').addEventListener('click', () => commit(s => Object.assign(s, defaultState(), s.variant ? { variant: s.variant } : {}, s.shape ? { shape: s.shape } : {})));
   $('shuffleBtn').addEventListener('click', () => commit(s => {
     P.parts.forEach(pt => {
-      const pal = P.palettes[pt.palette];
+      const pal = palOf(pt, s);
       s.colors[pt.id] = pal[Math.floor(Math.random() * pal.length)].id;
     });
   }));

@@ -15,6 +15,9 @@
 6. トートバッグ（3つの大きさ、6部位の塗り分け、ポケットの数、口の留め具、ポケットの名入れ）
 7. マグカップ（ストレート・まるみ・すり鉢、外・内・持ち手・口縁の釉薬、つや・マット・貫入、持ち手の形、名入れ）
 8. ダイニングチェア（サイド・アーム、木の色と塗装、座面・背もたれの張り地、脚の形、背もたれの高さ）
+9. ソファ（背と座面の張り地を別々の色に、ベルベット・綿・レザー調、脚と脚先の金物）
+10. 表札（長方形・角丸・楕円・正方形、石・木・金属で色の候補が切り替わる、仕上げ、化粧ビス、文字の書体と色）
+11. ランドセル（本体・かぶせ・縁取り・背当て・肩ベルト・金具・ステッチの7部位、革の種類、肩ベルトの幅、かぶせの名入れ）
 
 ## デモとしての注意
 
@@ -30,7 +33,9 @@
 1. 靴の3Dモデル: Shopify「Materials Variants Shoe」（Khronos glTF Sample Assets、CC BY 4.0）を部位に分けて使用
    https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/MaterialsVariantsShoe
 2. 器の3Dモデル: GearBox がプログラムで作成。漆のお椀は、写真1枚から形を割り出して作成（写真は同梱していません）
-3. 傘・指輪・トートバッグ・マグカップ・椅子の3Dモデル: GearBox がプログラムで作成（`js/items.js`）
-4. three.js 0.186.1（MIT License）を `vendor/` に同梱（AR の書き出しに GLTFExporter を追加）
-5. AR の表示: Google「model-viewer」4.0.0（Apache License 2.0）を jsDelivr から読み込み（改ざん検知の SRI つき）
-6. 書体: Google Fonts（Zen Kaku Gothic New、Dela Gothic One、IBM Plex Mono、Shippori Mincho、Yuji Syuku、Caveat）
+3. 傘・指輪・トートバッグ・マグカップ・椅子・表札・ランドセルの3Dモデル: GearBox がプログラムで作成（`js/items.js`）
+4. ソファの3Dモデル: Khronos glTF Sample Assets「GlamVelvetSofa」（© 2021 Wayfair、作成 Eric Chadwick、CC BY 4.0）の形だけを使用。色と質感はしつらえで付け直しています
+   https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/GlamVelvetSofa
+5. three.js 0.186.1（MIT License）を `vendor/` に同梱（AR の書き出しに GLTFExporter を追加）
+6. AR の表示: Google「model-viewer」4.0.0（Apache License 2.0）を jsDelivr から読み込み（改ざん検知の SRI つき）
+7. 書体: Google Fonts（Zen Kaku Gothic New、Dela Gothic One、IBM Plex Mono、Shippori Mincho、Yuji Syuku、Caveat）

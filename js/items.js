@@ -1,4 +1,4 @@
-// 傘・指輪・トートバッグの3Dを、ブラウザの中で組み立てる（3Dファイルは使わない）。
+// 傘・指輪・トートバッグなどの3Dを、ブラウザの中で組み立てる（ソファだけは形の3Dファイルを元にする）。
 // 器（vessel.js）と同じく、形と「部位の画像」「質感の画像」を返す。viewer.js はこれをそのまま表示する。
 //
 // 部位の画像の作り方：画像を縦に12本の帯に分け、部位 i の面は i 番目の帯に UV を割り当てる。
@@ -62,6 +62,13 @@ function faceted(tris, part) {
   return toBand(g, part);
 }
 const ofPart = (geo, part) => toBand(clean(geo), part);
+// 質感の画像は帯の高さ（約85画素）に対して横幅が512画素あるので、UV が0〜1の面では横に引き伸ばされて縦じまに見える。
+// 横の UV を縮めて、縦と横の細かさをそろえる（k=0.17 で、0〜1の面の縦横がほぼ同じ細かさになる）
+function isoU(geo, k = 0.17) {
+  const uv = geo.attributes.uv;
+  for (let i = 0; i < uv.count; i++) uv.setX(i, uv.getX(i) * k);
+  return geo;
+}
 // 面の表を、輪の軸（Z軸）から外向き（out=true）か内向きにそろえる。断面の点の順番で表裏が変わるため、計算で確かめる
 function faceRadial(geo, out) {
   const p = geo.attributes.position, n = geo.attributes.normal;
@@ -146,6 +153,10 @@ function detailCanvas(kinds) {
       else if (kind === 'hammer') v = softer[i] * 5;                                           // 槌目（金属のなだらかなへこみ）
       else if (kind === 'fine') v = noise[i] * 0.06;
       else if (kind === 'crackle') v = crackle[i] + noise[i] * 0.04;
+      else if (kind === 'granite') v = (noise[i] > 0.42 ? -0.5 : noise[i] < -0.44 ? 0.4 : 0) + soft[i] * 1.4 + noise[i] * 0.1;   // 御影石の粒
+      else if (kind === 'hairline') v = Math.sin(y * 1.7 + soft[i] * 4) * 0.05 + noise[y * W] * 0.12;                     // 金属の細い筋（横向き）
+      else if (kind === 'woodh') v = Math.sin(y * 0.55 + softer[i] * 26) * 0.14 + noise[i] * 0.05;         // 横に流れる木目（表札の板）
+      else if (kind === 'velvet') v = softer[i] * 6 + soft[i] * 1.5 + noise[i] * 0.05;                                   // ベルベットの毛並みのむら
       const o = i * 4, val = Math.max(0, Math.min(255, 128 + v * 128));
       d[o] = d[o + 1] = d[o + 2] = val; d[o + 3] = 255;
     }
@@ -520,7 +531,195 @@ function buildChair({ arms = false, legs = 'straight', back = 'std' } = {}) {
   return finish(pieces, ['wood', 'canvas', 'canvas']);
 }
 
-const BUILDERS = { umbrella: buildUmbrella, ring: buildRing, tote: buildTote, mug: buildMug, chair: buildChair };
+// ---------- 表札 ----------
+// 部位：0 表の面・1 縁と裏・2 化粧ビス
+// shape：rect（長方形）・round（角丸）・oval（楕円）・square（角丸の正方形）。mat：stone・wood・metal（質感の種類が変わる）
+// 向き：表が +Z。文字は表の面（部位0）に正面から貼る
+function plateShape(shape, w, h) {
+  const s = new THREE.Shape();
+  if (shape === 'oval') { s.absellipse(0, 0, w / 2, h / 2, 0, Math.PI * 2, false); return s; }
+  const r = shape === 'rect' ? 0.15 : shape === 'square' ? 1.6 : Math.min(2.6, h * 0.3);
+  const x0 = -w / 2, y0 = -h / 2;
+  s.moveTo(x0 + r, y0); s.lineTo(x0 + w - r, y0); s.quadraticCurveTo(x0 + w, y0, x0 + w, y0 + r);
+  s.lineTo(x0 + w, y0 + h - r); s.quadraticCurveTo(x0 + w, y0 + h, x0 + w - r, y0 + h);
+  s.lineTo(x0 + r, y0 + h); s.quadraticCurveTo(x0, y0 + h, x0, y0 + h - r);
+  s.lineTo(x0, y0 + r); s.quadraticCurveTo(x0, y0, x0 + r, y0);
+  return s;
+}
+function buildNameplate({ shape = 'rect', w = 28, h = 9, mat = 'stone', screws = false } = {}) {
+  const pieces = [];
+  const t = mat === 'stone' ? 2 : mat === 'wood' ? 1.8 : 0.6, bevel = mat === 'metal' ? 0.08 : 0.25;
+  const outline = plateShape(shape, w, h);
+  // 本体（縁と裏）：厚みのある板。角を少し面取りする
+  const body = new THREE.ExtrudeGeometry(outline, { depth: t, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 2, curveSegments: 48 });
+  const bp = body.attributes.position, buv = body.attributes.uv;
+  // UV は 0〜1 に収める（文字を貼る面を探すとき、UV から部位を読むため）。横は 1cm あたり約9画素で、縦の細かさとそろえる
+  const KX = 0.018;
+  for (let i = 0; i < buv.count; i++) buv.setXY(i, (bp.getX(i) + w / 2) * KX, (bp.getY(i) + bp.getZ(i) + h) / (h + t * 2 + 2));
+  pieces.push(ofPart(body, 1));
+  // 表の面：本体の表に重ねる（文字はここに貼る）。木目・石の粒が横に流れるよう、横の位置で u を決める
+  const face = new THREE.ShapeGeometry(outline, 48);
+  const fp = face.attributes.position, fuv = face.attributes.uv;
+  for (let i = 0; i < fuv.count; i++) fuv.setXY(i, (fp.getX(i) + w / 2) * KX, (fp.getY(i) + h / 2) / h);
+  face.translate(0, 0, t + bevel + 0.02);
+  pieces.push(ofPart(face, 0));
+  // 化粧ビス：四隅の丸い頭（楕円の板は左右の2つ）
+  if (screws) {
+    const pts = shape === 'oval' ? [[-w / 2 + 2.2, 0], [w / 2 - 2.2, 0]]
+      : [[-w / 2 + 1.6, h / 2 - 1.6], [w / 2 - 1.6, h / 2 - 1.6], [-w / 2 + 1.6, -h / 2 + 1.6], [w / 2 - 1.6, -h / 2 + 1.6]];
+    for (const [x, y] of pts) {
+      const head = new THREE.SphereGeometry(0.55, 20, 10, 0, Math.PI * 2, 0, Math.PI / 2).rotateX(Math.PI / 2).scale(1, 1, 0.45);
+      pieces.push(ofPart(head.translate(x, y, t + bevel + 0.02), 2));
+    }
+  }
+  const look = { stone: 'granite', wood: 'woodh', metal: 'hairline' }[mat];   // 木目と金属の筋は横に流す
+  return finish(pieces, [look, look, 'smooth']);
+}
+
+// ---------- ランドセル ----------
+// 部位：0 本体・1 かぶせ・2 縁取り（へり）・3 背当て・4 肩ベルト・5 金具・6 ステッチ（かぶせの縁に描く）
+// 向き：背中側が -Z、かぶせ（前）が +Z、Y が上。寸法は cm
+function buildRandoseru({ strap = 'std' } = {}) {
+  const pieces = [];
+  const W = 23, H = 31, D = 18, R = 5.5;                         // 幅・高さ・奥行き、かぶせの曲がりの半径
+  // かぶせ：背の上から前へ回り込み、前の面を下まで覆う。断面の道のりを v、幅を u にした面
+  const zb = -D / 2 + 3, zf = (D - 2) / 2 - 1 + 0.5, yt = H + 0.5, yb = 3.5;
+  // 本体：横顔（背・底・前・かぶせと同じ丸みの肩）を幅の方向へ押し出した形。角は少し丸める
+  {
+    const zB = -D / 2 + 0.6, zF = zf - 0.15, yT = yt - 0.2, r = R - 0.15, bv = 1.2;
+    const prof = new THREE.Shape();
+    prof.moveTo(zB, 0.8); prof.quadraticCurveTo(zB, 0, zB + 0.8, 0);
+    prof.lineTo(zF - 1.2, 0); prof.quadraticCurveTo(zF, 0, zF, 1.2);
+    prof.lineTo(zF, yT - r); prof.absarc(zF - r, yT - r, r, 0, Math.PI / 2, false);
+    prof.lineTo(zB + 0.8, yT); prof.quadraticCurveTo(zB, yT, zB, yT - 0.8); prof.lineTo(zB, 0.8);
+    const depth = W - 2 * bv;
+    const g = new THREE.ExtrudeGeometry(prof, { depth, bevelEnabled: true, bevelThickness: bv, bevelSize: bv * 0.6, bevelSegments: 3, curveSegments: 24 });
+    // 押し出しの向き（Z）を幅（X）に入れ替える。軸を入れ替えると面の表裏が逆になるので、三角形の向きも戻す
+    const gp = g.attributes.position, guv = g.attributes.uv;
+    for (let i = 0; i < gp.count; i++) {
+      const x = gp.getX(i), y = gp.getY(i), z = gp.getZ(i);
+      gp.setXYZ(i, z - depth / 2, y, x);
+      guv.setXY(i, (z + x) * 0.0053, y / H);                      // 質感の縦横の細かさをそろえる
+    }
+    const gi = clean(g);
+    const ix = gi.index;
+    for (let i = 0; i < ix.count; i += 3) { const t = ix.getX(i + 1); ix.setX(i + 1, ix.getX(i + 2)); ix.setX(i + 2, t); }
+    gi.computeVertexNormals();
+    pieces.push(toBand(gi, 0));
+  }
+  // 背当て（背中のクッション）
+  pieces.push(isoU(ofPart(roundedBox(W - 3, H - 7, 2.2, 1, 5).translate(0, H / 2 + 1, -D / 2 - 0.4), 3)));
+  const top = zf - R - zb, arc = (Math.PI / 2) * R, down = yt - R - yb, L = top + arc + down;
+  const path = s => {                                            // 道のり s（cm）から断面の点 [y, z, 法線y, 法線z]
+    if (s < top) return [yt, zb + s, 1, 0];
+    if (s < top + arc) { const a = (s - top) / R; return [yt - R + R * Math.cos(a), zf - R + R * Math.sin(a), Math.cos(a), Math.sin(a)]; }
+    return [yt - R - (s - top - arc), zf, 0, 1];
+  };
+  const halfW = W / 2 + 0.6;
+  const kab = (u, v, off) => {
+    const [y, z, ny, nz] = path(v * L);
+    const tail = Math.max(0, (v * L - (L - 4)) / 4);              // 下の端は角を丸く絞る
+    const x = (u - 0.5) * 2 * halfW * Math.sqrt(1 - tail * tail * 0.55);
+    return [x, y + ny * off, z + nz * off];
+  };
+  const KU = 0.1;                                                 // かぶせの横の UV（幅24cm・長さ約39cm の面で縦横の細かさをそろえる）
+  pieces.push(surface((u, v) => kab(u, v, 0.35), 24, 64, 1, { uScale: KU }));
+  pieces.push(surface((u, v) => kab(u, v, 0.05), 24, 64, 1, { flip: true, uScale: KU }));
+  // 縁取り（へり）：かぶせの左右と下の縁に沿った細い管
+  const edge = [];
+  for (let i = 0; i <= 40; i++) edge.push(new THREE.Vector3(...kab(0, i / 40, 0.2)));
+  for (let i = 1; i <= 16; i++) edge.push(new THREE.Vector3(...kab(i / 16, 1, 0.2)));
+  for (let i = 39; i >= 0; i--) edge.push(new THREE.Vector3(...kab(1, i / 40, 0.2)));
+  pieces.push(ofPart(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edge), 240, 0.32, 8, false), 2));
+  // 錠前（かぶせの下の中央）と、横のナスカン（輪）
+  pieces.push(ofPart(roundedBox(5.5, 3, 1.2, 0.5, 4).translate(0, yb + 1.2, zf + 0.9), 5));
+  for (const sx of [-1, 1]) pieces.push(ofPart(new THREE.TorusGeometry(1.1, 0.22, 10, 24).rotateY(Math.PI / 2).translate(sx * (W / 2 + 0.2), H * 0.45, 2), 5));
+  // 肩ベルト：背の上から下へ、背中から離れて弧を描く平たい帯（左右）
+  const sw = strap === 'wide' ? 2.0 : 1.6;                        // 帯の半分の幅
+  for (const sx of [-1, 1]) {
+    const x = sx * 5.5, z0 = -D / 2 - 1.6;
+    const curve = new THREE.CatmullRomCurve3([[x, H - 2, z0 + 1], [x, H + 1.5, z0 - 2], [x * 1.05, H - 6, z0 - 6.5], [x * 1.1, H * 0.45, z0 - 7], [x * 1.08, 7, z0 - 4], [x, 4, z0]]
+      .map(([a, b, c]) => new THREE.Vector3(a, b, c)));
+    // 帯：中心線に沿って、幅は X 方向、厚みは道の法線方向に取る平たい箱の断面
+    const n = 64, pos = [], uvs = [], idx = [], T = new THREE.Vector3(), Nn = new THREE.Vector3(), X = new THREE.Vector3(1, 0, 0), q = new THREE.Vector3();
+    const ring = [[-sw, -0.3], [sw, -0.3], [sw, 0.3], [-sw, 0.3], [-sw, -0.3]];
+    for (let i = 0; i <= n; i++) {
+      curve.getPointAt(i / n, q); curve.getTangentAt(i / n, T);
+      Nn.crossVectors(T, X).normalize();
+      ring.forEach(([a, b], k) => { const P = q.clone().addScaledVector(X, a).addScaledVector(Nn, b); pos.push(P.x, P.y, P.z); uvs.push(k / 4, i / n); });
+    }
+    for (let i = 0; i < n; i++) for (let k = 0; k < 4; k++) { const a = i * 5 + k, b = a + 1, c = a + 5, d = c + 1; idx.push(a, c, b, b, c, d); }
+    const g = new THREE.BufferGeometry();
+    g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+    g.setAttribute('uv', new THREE.Float32BufferAttribute(uvs, 2));
+    g.setIndex(idx); g.computeVertexNormals();
+    pieces.push(ofPart(g, 4));
+  }
+  // 持ち手（上の小さな輪）
+  const hp = [[-3, H - 0.2, -D / 2 + 1.5], [-2.5, H + 2.6, -D / 2 + 1.2], [2.5, H + 2.6, -D / 2 + 1.2], [3, H - 0.2, -D / 2 + 1.5]].map(([a, b, c]) => new THREE.Vector3(a, b, c));
+  pieces.push(ofPart(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(hp), 24, 0.45, 8, false), 4));
+  // ステッチ：かぶせの帯（部位1）の中に、縁から少し内側の線を部位6の番号で描く
+  const paint = (g, band, color) => {
+    const b = band(1); g.fillStyle = color(6);
+    const vy = v => b.y + b.h * v;
+    const ux = u => b.x + b.w * KU * u;                           // かぶせの u（0〜1）が画像の横のどこに当たるか
+    for (const u of [0.04, 0.96]) for (let v = 0.06; v < 0.955; v += 0.022) g.fillRect(Math.round(ux(u)), vy(v), 1, b.h * 0.012);
+    for (let u = 0.05; u < 0.95; u += 0.04) g.fillRect(Math.round(ux(u)), vy(0.958), 1, 1);
+  };
+  return finish(pieces, ['grain', 'grain', 'grain', 'canvas', 'grain', 'smooth', 'smooth'], paint);
+}
+
+// ---------- ソファ ----------
+// 3D ファイル（Khronos の公式サンプル GlamVelvetSofa を形だけにしたもの）を元にする。寸法は m
+// 部位：0 張り地（背と肘・胴）・1 座面の張り地・2 脚・3 脚先
+// 張り地は1つの部品なので、上を向いた低い面（高さ 0.49m 未満）を座面として切り分ける
+const FILES = { sofa: 'assets/models/sofa.glb' };
+const loaded = {};
+export async function preloadItem(kind) {
+  if (!FILES[kind] || loaded[kind]) return;
+  const { GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js');
+  const gltf = await new GLTFLoader().loadAsync(FILES[kind]);
+  gltf.scene.updateMatrixWorld(true);
+  const meshes = {};
+  // ファイルの形は数値の型や並べ方が組み立てた形と違うので、まとめられるよう普通の小数の並びに直す
+  const plain = src => {
+    const g = new THREE.BufferGeometry();
+    for (const k of ['position', 'normal', 'uv']) {
+      const a = src.attributes[k], arr = new Float32Array(a.count * a.itemSize);
+      for (let i = 0; i < a.count; i++) for (let j = 0; j < a.itemSize; j++) arr[i * a.itemSize + j] = a.getComponent(i, j);
+      g.setAttribute(k, new THREE.BufferAttribute(arr, a.itemSize));
+    }
+    g.setIndex([...src.index.array]);
+    return g;
+  };
+  gltf.scene.traverse(o => { if (o.isMesh) meshes[o.name] = plain(o.geometry).applyMatrix4(o.matrixWorld); });
+  loaded[kind] = meshes;
+}
+function buildSofa() {
+  const m = loaded.sofa;
+  if (!m) throw new Error('sofa not loaded');
+  const find = key => Object.entries(m).find(([n]) => n.includes(key))[1];
+  const pieces = [];
+  // 張り地：三角形ごとに座面かどうかを決め、部位の帯へ UV を移す（頂点を共有しない形にしてから）
+  const fab = clean(find('fabric').clone()).toNonIndexed();
+  const p = fab.attributes.position, uv = fab.attributes.uv;
+  const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3(), N = new THREE.Vector3();
+  for (let i = 0; i < p.count; i += 3) {
+    A.fromBufferAttribute(p, i); B.fromBufferAttribute(p, i + 1); C.fromBufferAttribute(p, i + 2);
+    N.subVectors(B, A).cross(C.clone().sub(A)).normalize();
+    const part = N.y > 0.6 && (A.y + B.y + C.y) / 3 < 0.49 ? 1 : 0;
+    for (let k = 0; k < 3; k++) {
+      const v = Math.min(1, Math.max(0, uv.getY(i + k)));
+      uv.setXY(i + k, uv.getX(i + k) * 0.17, (part + MARGIN + v * (1 - 2 * MARGIN)) / BANDS);   // 縦と横の細かさをそろえる（isoU と同じ）
+    }
+  }
+  pieces.push(clean(fab));
+  pieces.push(ofPart(find('legs').clone(), 2));
+  pieces.push(ofPart(find('feet').clone(), 3));
+  return finish(pieces, ['velvet', 'velvet', 'smooth', 'smooth']);
+}
+
+const BUILDERS = { umbrella: buildUmbrella, ring: buildRing, tote: buildTote, mug: buildMug, chair: buildChair, nameplate: buildNameplate, randoseru: buildRandoseru, sofa: buildSofa };
 export function buildItem(kind, opts = {}) {
   const fn = BUILDERS[kind];
   if (!fn) throw new Error('unknown item: ' + kind);

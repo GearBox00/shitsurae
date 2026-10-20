@@ -36,7 +36,7 @@ if (!is_array($in)) { http_response_code(400); exit; }
 
 // 受け付ける値を決め打ちにする（自由文字列は入れさせない）
 $EVENTS = ['view', 'customize', 'variant', 'option', 'photo', 'plan', 'sample', 'trace', 'ar_open', 'share', 'save', 'compare', 'order', 'error'];
-$PAGES  = ['top', 'shoe', 'kintsugi', 'urushi', 'umbrella', 'ring', 'tote', 'mug', 'chair'];
+$PAGES  = ['top', 'shoe', 'kintsugi', 'urushi', 'umbrella', 'ring', 'tote', 'mug', 'chair', 'sofa', 'nameplate', 'randoseru'];
 
 $ev   = $in['ev']   ?? '';
 $page = $in['page'] ?? '';

@@ -31,7 +31,8 @@ $EV_LABEL = ['view' => '開いた', 'customize' => '色を変えた', 'variant' 
              'plan' => '真上の写真', 'sample' => '見本の写真', 'trace' => '割れをなぞった', 'ar_open' => 'ARを開いた',
              'share' => 'リンクをコピー', 'save' => '保存', 'compare' => '並べて比べた', 'order' => '注文', 'error' => 'エラー'];
 $PAGE_LABEL = ['top' => 'トップ', 'shoe' => '靴', 'kintsugi' => '金継ぎ', 'urushi' => '漆', 'umbrella' => '長傘',
-               'ring' => '指輪', 'tote' => 'トートバッグ', 'mug' => 'マグカップ', 'chair' => '椅子'];
+               'ring' => '指輪', 'tote' => 'トートバッグ', 'mug' => 'マグカップ', 'chair' => '椅子',
+               'sofa' => 'ソファ', 'nameplate' => '表札', 'randoseru' => 'ランドセル'];
 
 $dbPath = dirname(__DIR__, 2) . '/shitsurae-data/events.sqlite';
 $out = ['range_days' => $days, 'sessions' => 0, 'totals' => [], 'days' => [], 'by_page' => [], 'by_dev' => [], 'picks' => []];

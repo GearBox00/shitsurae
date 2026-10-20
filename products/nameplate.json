@@ -1,0 +1,450 @@
+{
+  "arScale": 0.01,
+  "id": "nameplate",
+  "name": "表札",
+  "category": "住まい",
+  "build": "nameplate",
+  "basePrice": 16500,
+  "priceLabel": "表札（長方形）",
+  "partsMapScale": 30,
+  "shadow": [
+    2.0,
+    0.5
+  ],
+  "credit": "表札の3Dモデル: GearBox がプログラムで作成",
+  "materialLabel": "表面の仕上げ",
+  "defaultMaterial": "polish",
+  "initialView": "naname",
+  "palettes": {
+    "stone": [
+      {
+        "id": "kurokage",
+        "name": "黒御影",
+        "hex": "#1d1d1f"
+      },
+      {
+        "id": "shirokage",
+        "name": "白御影",
+        "hex": "#c7c4bf"
+      },
+      {
+        "id": "akakage",
+        "name": "赤御影",
+        "hex": "#8a5a50"
+      },
+      {
+        "id": "marble",
+        "name": "白い大理石",
+        "hex": "#ebe7df"
+      }
+    ],
+    "wood": [
+      {
+        "id": "hinoki",
+        "name": "檜",
+        "hex": "#e4cb9c"
+      },
+      {
+        "id": "keyaki",
+        "name": "欅",
+        "hex": "#b5824f"
+      },
+      {
+        "id": "walnut",
+        "name": "ウォールナット",
+        "hex": "#4a2e1d"
+      },
+      {
+        "id": "sumi",
+        "name": "墨染め",
+        "hex": "#2b2522"
+      }
+    ],
+    "metal": [
+      {
+        "id": "brass",
+        "name": "真鍮",
+        "hex": "#c9a24a",
+        "metal": 1
+      },
+      {
+        "id": "stainless",
+        "name": "ステンレス",
+        "hex": "#b9bdc1",
+        "metal": 1
+      },
+      {
+        "id": "copper",
+        "name": "銅",
+        "hex": "#b8714c",
+        "metal": 1
+      },
+      {
+        "id": "iron",
+        "name": "黒い鉄",
+        "hex": "#2c2c2e",
+        "metal": 0.5
+      }
+    ],
+    "screw": [
+      {
+        "id": "stainless",
+        "name": "ステンレス",
+        "hex": "#c3c6ca",
+        "metal": 1
+      },
+      {
+        "id": "brass",
+        "name": "真鍮",
+        "hex": "#c9a24a",
+        "metal": 1
+      },
+      {
+        "id": "black",
+        "name": "黒",
+        "hex": "#232325",
+        "metal": 0.4
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "face",
+      "name": "表の面",
+      "index": 0,
+      "palette": "stone",
+      "paletteBy": {
+        "option": "mat",
+        "map": {
+          "stone": "stone",
+          "wood": "wood",
+          "metal": "metal"
+        }
+      },
+      "default": "kurokage",
+      "materials": [
+        "polish",
+        "matte",
+        "rough"
+      ]
+    },
+    {
+      "id": "edge",
+      "name": "縁と裏",
+      "index": 1,
+      "palette": "stone",
+      "paletteBy": {
+        "option": "mat",
+        "map": {
+          "stone": "stone",
+          "wood": "wood",
+          "metal": "metal"
+        }
+      },
+      "default": "kurokage",
+      "materials": [
+        "polish",
+        "matte",
+        "rough"
+      ]
+    },
+    {
+      "id": "screw",
+      "name": "化粧ビス",
+      "index": 2,
+      "palette": "screw",
+      "default": "stainless",
+      "look": {
+        "roughness": 0.3,
+        "detail": 0
+      }
+    }
+  ],
+  "materials": {
+    "polish": {
+      "name": "本磨き（つや）",
+      "price": 0,
+      "roughness": 0.12,
+      "detail": 0.6
+    },
+    "matte": {
+      "name": "つや消し",
+      "price": 0,
+      "roughness": 0.55,
+      "detail": 0.9
+    },
+    "rough": {
+      "name": "荒らし（ざらつき）",
+      "price": 1100,
+      "roughness": 0.9,
+      "detail": 1.6
+    }
+  },
+  "variantLabel": "形",
+  "defaultVariant": "rect",
+  "variants": [
+    {
+      "id": "rect",
+      "name": "長方形",
+      "size": "幅28×高さ9cm",
+      "basePrice": 16500,
+      "priceLabel": "表札（長方形）",
+      "icon": "M5 14 H35 V26 H5 Z",
+      "buildOpts": {
+        "shape": "rect",
+        "w": 28,
+        "h": 9
+      }
+    },
+    {
+      "id": "round",
+      "name": "角丸",
+      "size": "幅28×高さ10cm",
+      "basePrice": 16500,
+      "priceLabel": "表札（角丸）",
+      "icon": "M9 13 H31 Q35 13 35 17 V23 Q35 27 31 27 H9 Q5 27 5 23 V17 Q5 13 9 13 Z",
+      "buildOpts": {
+        "shape": "round",
+        "w": 28,
+        "h": 10
+      }
+    },
+    {
+      "id": "oval",
+      "name": "楕円",
+      "size": "幅26×高さ13cm",
+      "basePrice": 18700,
+      "priceLabel": "表札（楕円）",
+      "icon": "M5 20 A15 8 0 1 0 35 20 A15 8 0 1 0 5 20 Z",
+      "buildOpts": {
+        "shape": "oval",
+        "w": 26,
+        "h": 13
+      }
+    },
+    {
+      "id": "square",
+      "name": "正方形",
+      "size": "16×16cm",
+      "basePrice": 15400,
+      "priceLabel": "表札（正方形）",
+      "icon": "M11 8 H29 Q32 8 32 11 V29 Q32 32 29 32 H11 Q8 32 8 29 V11 Q8 8 11 8 Z",
+      "buildOpts": {
+        "shape": "square",
+        "w": 16,
+        "h": 16
+      }
+    }
+  ],
+  "options": [
+    {
+      "id": "mat",
+      "label": "素材",
+      "default": "stone",
+      "choices": [
+        {
+          "id": "stone",
+          "name": "石",
+          "price": 0,
+          "buildOpts": {
+            "mat": "stone"
+          }
+        },
+        {
+          "id": "wood",
+          "name": "木",
+          "price": 0,
+          "buildOpts": {
+            "mat": "wood"
+          }
+        },
+        {
+          "id": "metal",
+          "name": "金属",
+          "price": 6600,
+          "buildOpts": {
+            "mat": "metal"
+          }
+        }
+      ]
+    },
+    {
+      "id": "screws",
+      "label": "留め方",
+      "default": "hidden",
+      "choices": [
+        {
+          "id": "hidden",
+          "name": "裏から留める",
+          "price": 0,
+          "buildOpts": {
+            "screws": false
+          }
+        },
+        {
+          "id": "screw",
+          "name": "化粧ビス",
+          "price": 0,
+          "buildOpts": {
+            "screws": true
+          }
+        }
+      ]
+    }
+  ],
+  "text": {
+    "part": "face",
+    "facing": "front",
+    "label": "表札の文字",
+    "default": "山田",
+    "placeholder": "例: 山田",
+    "maxLength": 8,
+    "price": 0,
+    "depth": 0.3,
+    "fonts": [
+      {
+        "id": "mincho",
+        "name": "明朝",
+        "css": "700 150px 'Shippori Mincho', serif"
+      },
+      {
+        "id": "fude",
+        "name": "筆",
+        "css": "400 160px 'Yuji Syuku', serif"
+      },
+      {
+        "id": "gothic",
+        "name": "ゴシック",
+        "css": "700 140px 'Zen Kaku Gothic New', sans-serif"
+      },
+      {
+        "id": "script",
+        "name": "筆記体",
+        "css": "400 150px 'Caveat', cursive"
+      }
+    ],
+    "colorLabel": "文字の色",
+    "colors": [
+      {
+        "hex": "#c9a24a",
+        "name": "金",
+        "metal": 1
+      },
+      {
+        "hex": "#f2efe6",
+        "name": "白"
+      },
+      {
+        "hex": "#1a1a1a",
+        "name": "黒"
+      },
+      {
+        "hex": "#c0c4c8",
+        "name": "銀",
+        "metal": 1
+      }
+    ]
+  },
+  "sizeLabel": "取り付け",
+  "sizeUnit": "",
+  "sizes": [
+    "本体のみ",
+    "取り付け用のビス・ボンド付き"
+  ],
+  "orderNote": "1枚ずつ文字を彫って仕上げるため、お届けまで約2週間かかります（デモの仮の値です）。",
+  "presets": [
+    {
+      "name": "黒御影の本磨き",
+      "colors": {
+        "face": "kurokage",
+        "edge": "kurokage",
+        "screw": "stainless"
+      },
+      "material": "polish",
+      "options": {
+        "mat": "stone",
+        "screws": "hidden"
+      }
+    },
+    {
+      "name": "檜のつや消し",
+      "colors": {
+        "face": "hinoki",
+        "edge": "hinoki",
+        "screw": "stainless"
+      },
+      "material": "matte",
+      "options": {
+        "mat": "wood",
+        "screws": "hidden"
+      }
+    },
+    {
+      "name": "真鍮のつや消し",
+      "colors": {
+        "face": "brass",
+        "edge": "brass",
+        "screw": "brass"
+      },
+      "material": "matte",
+      "options": {
+        "mat": "metal",
+        "screws": "hidden"
+      }
+    },
+    {
+      "name": "ウォールナットに化粧ビス",
+      "colors": {
+        "face": "walnut",
+        "edge": "walnut",
+        "screw": "brass"
+      },
+      "material": "matte",
+      "options": {
+        "mat": "wood",
+        "screws": "screw"
+      }
+    }
+  ],
+  "presetDots": [
+    "face",
+    "edge",
+    "screw"
+  ],
+  "viewButtons": [
+    {
+      "id": "front",
+      "label": "正面"
+    },
+    {
+      "id": "naname",
+      "label": "斜め"
+    },
+    {
+      "id": "side",
+      "label": "横"
+    }
+  ],
+  "snapshotViews": [
+    "front",
+    "naname",
+    "side"
+  ],
+  "views": {
+    "front": [
+      0.0,
+      0.1,
+      3.4
+    ],
+    "naname": [
+      1.9,
+      0.8,
+      2.7
+    ],
+    "side": [
+      3.4,
+      0.2,
+      0.3
+    ]
+  }
+}

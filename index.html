@@ -8,7 +8,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="しつらえ">
 <meta property="og:title" content="しつらえ｜カスタムオーダーの3Dシミュレーター">
-<meta property="og:description" content="靴・器・漆・傘・指輪・バッグ・マグ・椅子。色や素材を選ぶと、その場で3Dに反映。ARで実物大にも置けます。">
+<meta property="og:description" content="靴・器・漆・傘・指輪・バッグ・マグ・椅子・ソファ・表札・ランドセル。色や素材を選ぶと、その場で3Dに反映。ARで実物大にも置けます。">
 <meta property="og:url" content="https://gearbox00.github.io/shitsurae/">
 <meta property="og:image" content="https://gearbox00.github.io/shitsurae/assets/og/top.jpg">
 <meta property="og:image:width" content="1200">
@@ -74,7 +74,7 @@
       <li><h3>回して、タップして選ぶ</h3><p>指やマウスで360°回せます。変えたい部分を直接タップすると、その部位の色選びが開きます。</p></li>
       <li><h3>素材で質感と価格が変わる</h3><p>レザーやスエード、釉薬のつやとマット、地金の鏡面と槌目のように、仕上げを変えると光り方と金額が同時に切り替わります。</p></li>
       <li><h3>形と仕様を選ぶ</h3><p>傘の骨の数や柄、指輪の幅と石の大きさ、椅子の脚や背もたれの高さなど、形そのものも選んだとおりに組み変わります。</p></li>
-      <li><h3>名前やロゴを入れる</h3><p>入れた文字は、曲面に沿って3Dの商品に貼られます。かかとの刺しゅう、指輪の内側の刻印、器の高台の銘まで再現します。</p></li>
+      <li><h3>名前やロゴを入れる</h3><p>入れた文字は、曲面に沿って3Dの商品に貼られます。かかとの刺しゅう、指輪の内側の刻印、器の高台の銘、表札の文字まで再現します。</p></li>
       <li><h3>写真から器の形を作る</h3><p>お手元の器を横と真上から撮ると、その形と欠けを3Dに取り込めます。写真は端末の中だけで使い、送信しません。</p></li>
       <li><h3>割れをなぞって相談する</h3><p>金継ぎでは、割れの線を指でなぞり、欠けの位置と大きさを置けます。直したあとの姿と見積りが、その場で分かります。</p></li>
       <li><h3>使い込んだ姿を見る</h3><p>漆のお椀は、つまみを動かすと10年・20年と使い込んで艶が増し、下の塗りがのぞいてくる姿まで確かめられます。</p></li>
@@ -113,6 +113,9 @@ const ITEMS = [
   { id: 'tote', name: 'トートバッグ', cat: '雑貨', status: 'open', parts: 6, desc: '3つの大きさ。本体・底布・持ち手・ポケットを塗り分け、ポケットの数や口の留め具、名入れまで選べます。', tone: '#b98a5a' },
   { id: 'mug', name: 'マグカップ', cat: '食器', status: 'open', parts: 5, desc: 'ストレート・まるみ・すり鉢の3つの形。外・内・持ち手・口縁の釉薬と、貫入やマットの仕上げ、名入れまで選べます。', tone: '#27406b' },
   { id: 'chair', name: 'ダイニングチェア', cat: '家具', status: 'open', parts: 3, desc: 'サイドとアームの2種類。木の色と塗装、座面・背もたれの張り地、脚の形と背もたれの高さまで選べます。', tone: '#5b3a5e' },
+  { id: 'sofa', name: 'ソファ', cat: '家具', status: 'open', parts: 4, desc: '曲線の3人掛け。背と座面の張り地を別々の色にでき、ベルベット・綿・レザー調と、脚と脚先の金物まで選べます。', tone: '#2b3a63' },
+  { id: 'nameplate', name: '表札', cat: '住まい', status: 'open', parts: 3, desc: '石・木・金属の3つの素材と4つの形。表の面と縁の色、仕上げ、化粧ビス、文字の書体と色まで選べます。', tone: '#3a3a3c' },
+  { id: 'randoseru', name: 'ランドセル', cat: 'かばん', status: 'open', parts: 7, desc: '本体・かぶせ・縁取り・肩ベルト・ステッチ・金具を塗り分け、革の種類とかぶせの名入れまで選べます。', tone: '#8e1f2a' },
 ];
 const CATS = ['すべて', ...new Set(ITEMS.map(i => i.cat))];
 let cat = 'すべて';

@@ -1,0 +1,408 @@
+{
+  "arScale": 0.01,
+  "id": "randoseru",
+  "name": "ランドセル",
+  "category": "かばん",
+  "build": "randoseru",
+  "basePrice": 55000,
+  "priceLabel": "ランドセル",
+  "partsMapScale": 30,
+  "shadow": [
+    1.5,
+    1.5
+  ],
+  "credit": "ランドセルの3Dモデル: GearBox がプログラムで作成",
+  "materialLabel": "革の種類",
+  "defaultMaterial": "synth",
+  "initialView": "naname",
+  "palettes": {
+    "leather": [
+      {
+        "id": "black",
+        "name": "黒",
+        "hex": "#1f1d1d"
+      },
+      {
+        "id": "red",
+        "name": "赤",
+        "hex": "#9e1f27"
+      },
+      {
+        "id": "camel",
+        "name": "キャメル",
+        "hex": "#b07a45"
+      },
+      {
+        "id": "navy",
+        "name": "紺",
+        "hex": "#1f2d4f"
+      },
+      {
+        "id": "choco",
+        "name": "こげ茶",
+        "hex": "#4a2f22"
+      },
+      {
+        "id": "lavender",
+        "name": "ラベンダー",
+        "hex": "#9c8bbf"
+      },
+      {
+        "id": "sky",
+        "name": "水色",
+        "hex": "#8fc0d8"
+      },
+      {
+        "id": "sakura",
+        "name": "桜",
+        "hex": "#e3a9b4"
+      },
+      {
+        "id": "green",
+        "name": "深緑",
+        "hex": "#23493a"
+      },
+      {
+        "id": "white",
+        "name": "白",
+        "hex": "#ece8e0"
+      }
+    ],
+    "thread": [
+      {
+        "id": "white",
+        "name": "白",
+        "hex": "#f1eee6"
+      },
+      {
+        "id": "black",
+        "name": "黒",
+        "hex": "#1c1c1c"
+      },
+      {
+        "id": "red",
+        "name": "赤",
+        "hex": "#b3262e"
+      },
+      {
+        "id": "gold",
+        "name": "金茶",
+        "hex": "#b8893f"
+      },
+      {
+        "id": "sky",
+        "name": "水色",
+        "hex": "#8fc0d8"
+      },
+      {
+        "id": "sakura",
+        "name": "桜",
+        "hex": "#e7b4bf"
+      }
+    ],
+    "metal": [
+      {
+        "id": "gold",
+        "name": "金",
+        "hex": "#c9a24a",
+        "metal": 1
+      },
+      {
+        "id": "silver",
+        "name": "銀",
+        "hex": "#c0c4c8",
+        "metal": 1
+      },
+      {
+        "id": "black",
+        "name": "黒",
+        "hex": "#2a2a2c",
+        "metal": 0.5
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name": "本体",
+      "index": 0,
+      "palette": "leather",
+      "default": "red",
+      "materials": [
+        "synth",
+        "cow",
+        "cordovan"
+      ]
+    },
+    {
+      "id": "kabuse",
+      "name": "かぶせ",
+      "index": 1,
+      "palette": "leather",
+      "default": "red",
+      "materials": [
+        "synth",
+        "cow",
+        "cordovan"
+      ]
+    },
+    {
+      "id": "heri",
+      "name": "縁取り（へり）",
+      "index": 2,
+      "palette": "leather",
+      "default": "red",
+      "materials": [
+        "synth",
+        "cow",
+        "cordovan"
+      ]
+    },
+    {
+      "id": "back",
+      "name": "背当て",
+      "index": 3,
+      "palette": "leather",
+      "default": "red",
+      "look": {
+        "roughness": 0.75,
+        "detail": 1
+      }
+    },
+    {
+      "id": "belt",
+      "name": "肩ベルト",
+      "index": 4,
+      "palette": "leather",
+      "default": "red",
+      "materials": [
+        "synth",
+        "cow",
+        "cordovan"
+      ]
+    },
+    {
+      "id": "kanagu",
+      "name": "金具",
+      "index": 5,
+      "palette": "metal",
+      "default": "silver",
+      "look": {
+        "roughness": 0.3,
+        "detail": 0
+      }
+    },
+    {
+      "id": "stitch",
+      "name": "ステッチ",
+      "index": 6,
+      "palette": "thread",
+      "default": "white",
+      "look": {
+        "roughness": 0.9,
+        "detail": 0
+      }
+    }
+  ],
+  "materials": {
+    "synth": {
+      "name": "人工皮革（軽い）",
+      "price": 0,
+      "roughness": 0.38,
+      "detail": 0.5
+    },
+    "cow": {
+      "name": "牛革",
+      "price": 12000,
+      "roughness": 0.5,
+      "detail": 1
+    },
+    "cordovan": {
+      "name": "コードバン",
+      "price": 38000,
+      "roughness": 0.22,
+      "detail": 0.3
+    }
+  },
+  "options": [
+    {
+      "id": "strap",
+      "label": "肩ベルト",
+      "default": "std",
+      "choices": [
+        {
+          "id": "std",
+          "name": "ふつう",
+          "price": 0,
+          "buildOpts": {
+            "strap": "std"
+          }
+        },
+        {
+          "id": "wide",
+          "name": "はばひろ（肩が楽）",
+          "price": 2200,
+          "buildOpts": {
+            "strap": "wide"
+          }
+        }
+      ]
+    }
+  ],
+  "text": {
+    "part": "kabuse",
+    "facing": "front",
+    "label": "かぶせの名入れ（刺しゅう）",
+    "placeholder": "例: HARU",
+    "maxLength": 10,
+    "price": 2200,
+    "depth": 0.25,
+    "fonts": [
+      {
+        "id": "script",
+        "name": "筆記体",
+        "css": "400 150px 'Caveat', cursive"
+      },
+      {
+        "id": "gothic",
+        "name": "ゴシック",
+        "css": "700 130px 'Zen Kaku Gothic New', sans-serif"
+      }
+    ],
+    "colorLabel": "糸の色",
+    "colors": [
+      {
+        "hex": "#f1eee6",
+        "name": "白"
+      },
+      {
+        "hex": "#b8893f",
+        "name": "金茶"
+      },
+      {
+        "hex": "#1c1c1c",
+        "name": "黒"
+      },
+      {
+        "hex": "#e7b4bf",
+        "name": "桜"
+      }
+    ]
+  },
+  "sizeLabel": "大きさ",
+  "sizeUnit": "",
+  "sizes": [
+    "A4フラットファイル対応"
+  ],
+  "orderNote": "職人が1つずつ縫い上げるため、お届けまで約2か月かかります（デモの仮の値です）。",
+  "presets": [
+    {
+      "name": "赤に白のステッチ",
+      "colors": {
+        "body": "red",
+        "kabuse": "red",
+        "heri": "red",
+        "back": "red",
+        "belt": "red",
+        "kanagu": "silver",
+        "stitch": "white"
+      },
+      "material": "synth"
+    },
+    {
+      "name": "黒と赤の縁取り",
+      "colors": {
+        "body": "black",
+        "kabuse": "black",
+        "heri": "red",
+        "back": "black",
+        "belt": "black",
+        "kanagu": "silver",
+        "stitch": "red"
+      },
+      "material": "cow"
+    },
+    {
+      "name": "キャメルと金具の金",
+      "colors": {
+        "body": "choco",
+        "kabuse": "camel",
+        "heri": "choco",
+        "back": "choco",
+        "belt": "camel",
+        "kanagu": "gold",
+        "stitch": "gold"
+      },
+      "material": "cow"
+    },
+    {
+      "name": "ラベンダーに桜",
+      "colors": {
+        "body": "lavender",
+        "kabuse": "lavender",
+        "heri": "sakura",
+        "back": "lavender",
+        "belt": "lavender",
+        "kanagu": "silver",
+        "stitch": "sakura"
+      },
+      "material": "synth"
+    }
+  ],
+  "presetDots": [
+    "kabuse",
+    "heri",
+    "stitch",
+    "kanagu"
+  ],
+  "viewButtons": [
+    {
+      "id": "naname",
+      "label": "斜め"
+    },
+    {
+      "id": "front",
+      "label": "前"
+    },
+    {
+      "id": "side",
+      "label": "横"
+    },
+    {
+      "id": "back",
+      "label": "背中"
+    }
+  ],
+  "snapshotViews": [
+    "naname",
+    "front",
+    "back"
+  ],
+  "views": {
+    "naname": [
+      2.6,
+      1.3,
+      3.0
+    ],
+    "front": [
+      0.0,
+      0.35,
+      4.0
+    ],
+    "side": [
+      4.0,
+      0.4,
+      0.01
+    ],
+    "back": [
+      -1.1,
+      0.6,
+      -3.9
+    ],
+    "top": [
+      0.0,
+      4.0,
+      0.8
+    ]
+  }
+}

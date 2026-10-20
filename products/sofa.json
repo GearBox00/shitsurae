@@ -1,0 +1,274 @@
+{
+  "arScale": 1,
+  "id": "sofa",
+  "name": "ソファ",
+  "category": "家具",
+  "build": "sofa",
+  "basePrice": 128000,
+  "priceLabel": "ソファ（3人掛け・片肘）",
+  "partsMapScale": 30,
+  "shadow": [
+    2.3,
+    1.2
+  ],
+  "credit": "ソファの3Dモデル: Khronos glTF Sample Assets「GlamVelvetSofa」(© 2021 Wayfair、CC BY 4.0、作成 Eric Chadwick) の形を使用",
+  "materialLabel": "張り地の種類",
+  "defaultMaterial": "velvet",
+  "initialView": "naname",
+  "palettes": {
+    "fabric": [
+      {
+        "id": "navy",
+        "name": "紺",
+        "hex": "#1f2a52"
+      },
+      {
+        "id": "green",
+        "name": "深緑",
+        "hex": "#23493a"
+      },
+      {
+        "id": "mustard",
+        "name": "からし",
+        "hex": "#b98a2c"
+      },
+      {
+        "id": "terracotta",
+        "name": "テラコッタ",
+        "hex": "#a4553a"
+      },
+      {
+        "id": "gray",
+        "name": "灰",
+        "hex": "#8a8d90"
+      },
+      {
+        "id": "kinari",
+        "name": "生成り",
+        "hex": "#ddd3c0"
+      },
+      {
+        "id": "rose",
+        "name": "ローズ",
+        "hex": "#b06a76"
+      },
+      {
+        "id": "black",
+        "name": "黒",
+        "hex": "#1e1e20"
+      }
+    ],
+    "leg": [
+      {
+        "id": "black",
+        "name": "黒",
+        "hex": "#1f1f21",
+        "metal": 0.3
+      },
+      {
+        "id": "brass",
+        "name": "真鍮",
+        "hex": "#c9a24a",
+        "metal": 1
+      },
+      {
+        "id": "walnut",
+        "name": "胡桃の木",
+        "hex": "#6b4a32"
+      },
+      {
+        "id": "white",
+        "name": "白",
+        "hex": "#e9e6e0",
+        "metal": 0.2
+      }
+    ],
+    "tip": [
+      {
+        "id": "brass",
+        "name": "真鍮",
+        "hex": "#c9a24a",
+        "metal": 1
+      },
+      {
+        "id": "silver",
+        "name": "銀",
+        "hex": "#c0c4c8",
+        "metal": 1
+      },
+      {
+        "id": "black",
+        "name": "黒",
+        "hex": "#222224",
+        "metal": 0.4
+      }
+    ]
+  },
+  "parts": [
+    {
+      "id": "body",
+      "name": "張り地（背と肘）",
+      "index": 0,
+      "palette": "fabric",
+      "default": "navy",
+      "materials": [
+        "velvet",
+        "cotton",
+        "pu"
+      ]
+    },
+    {
+      "id": "seat",
+      "name": "座面の張り地",
+      "index": 1,
+      "palette": "fabric",
+      "default": "navy",
+      "materials": [
+        "velvet",
+        "cotton",
+        "pu"
+      ]
+    },
+    {
+      "id": "leg",
+      "name": "脚",
+      "index": 2,
+      "palette": "leg",
+      "default": "black",
+      "look": {
+        "roughness": 0.35,
+        "detail": 0
+      }
+    },
+    {
+      "id": "tip",
+      "name": "脚先",
+      "index": 3,
+      "palette": "tip",
+      "default": "brass",
+      "look": {
+        "roughness": 0.25,
+        "detail": 0
+      }
+    }
+  ],
+  "materials": {
+    "velvet": {
+      "name": "ベルベット",
+      "price": 0,
+      "roughness": 0.95,
+      "detail": 1.4
+    },
+    "cotton": {
+      "name": "綿（起毛なし）",
+      "price": 0,
+      "roughness": 0.9,
+      "detail": 0.4
+    },
+    "pu": {
+      "name": "レザー調",
+      "price": 16500,
+      "roughness": 0.45,
+      "detail": 0.5
+    }
+  },
+  "sizeLabel": "大きさ",
+  "sizeUnit": "",
+  "sizes": [
+    "幅220cm（3人掛け）"
+  ],
+  "orderNote": "張り地を選んでから仕立てるため、お届けまで約6週間かかります（デモの仮の値です）。",
+  "presets": [
+    {
+      "name": "紺のベルベット",
+      "colors": {
+        "body": "navy",
+        "seat": "navy",
+        "leg": "black",
+        "tip": "brass"
+      },
+      "material": "velvet"
+    },
+    {
+      "name": "深緑に真鍮の脚",
+      "colors": {
+        "body": "green",
+        "seat": "green",
+        "leg": "brass",
+        "tip": "brass"
+      },
+      "material": "velvet"
+    },
+    {
+      "name": "生成りの綿に木の脚",
+      "colors": {
+        "body": "kinari",
+        "seat": "kinari",
+        "leg": "walnut",
+        "tip": "black"
+      },
+      "material": "cotton"
+    },
+    {
+      "name": "灰とからしの二色",
+      "colors": {
+        "body": "gray",
+        "seat": "mustard",
+        "leg": "black",
+        "tip": "silver"
+      },
+      "material": "velvet"
+    }
+  ],
+  "presetDots": [
+    "body",
+    "seat",
+    "leg",
+    "tip"
+  ],
+  "viewButtons": [
+    {
+      "id": "naname",
+      "label": "斜め"
+    },
+    {
+      "id": "front",
+      "label": "正面"
+    },
+    {
+      "id": "side",
+      "label": "横"
+    },
+    {
+      "id": "top",
+      "label": "上"
+    }
+  ],
+  "snapshotViews": [
+    "naname",
+    "front",
+    "top"
+  ],
+  "views": {
+    "naname": [
+      2.0,
+      1.2,
+      2.8
+    ],
+    "front": [
+      0.0,
+      0.6,
+      3.6
+    ],
+    "side": [
+      3.6,
+      0.6,
+      0.01
+    ],
+    "top": [
+      0.0,
+      3.6,
+      0.8
+    ]
+  }
+}
