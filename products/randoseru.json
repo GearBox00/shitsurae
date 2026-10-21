@@ -213,13 +213,13 @@
     },
     "cow": {
       "name": "牛革",
-      "price": 12000,
+      "price": 20000,
       "roughness": 0.5,
       "detail": 1
     },
     "cordovan": {
       "name": "コードバン",
-      "price": 38000,
+      "price": 50000,
       "roughness": 0.22,
       "detail": 0.3
     }

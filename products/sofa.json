@@ -4,7 +4,7 @@
   "name": "ソファ",
   "category": "家具",
   "build": "sofa",
-  "basePrice": 128000,
+  "basePrice": 178000,
   "priceLabel": "ソファ（3人掛け・片肘）",
   "partsMapScale": 30,
   "shadow": [
@@ -69,7 +69,8 @@
         "id": "brass",
         "name": "真鍮",
         "hex": "#c9a24a",
-        "metal": 1
+        "metal": 1,
+        "price": 3300
       },
       {
         "id": "walnut",

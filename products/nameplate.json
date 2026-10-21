@@ -4,7 +4,7 @@
   "name": "表札",
   "category": "住まい",
   "build": "nameplate",
-  "basePrice": 16500,
+  "basePrice": 22000,
   "priceLabel": "表札（長方形）",
   "partsMapScale": 30,
   "shadow": [
@@ -187,7 +187,7 @@
       "id": "rect",
       "name": "長方形",
       "size": "幅28×高さ9cm",
-      "basePrice": 16500,
+      "basePrice": 22000,
       "priceLabel": "表札（長方形）",
       "icon": "M5 14 H35 V26 H5 Z",
       "buildOpts": {
@@ -200,7 +200,7 @@
       "id": "round",
       "name": "角丸",
       "size": "幅28×高さ10cm",
-      "basePrice": 16500,
+      "basePrice": 22000,
       "priceLabel": "表札（角丸）",
       "icon": "M9 13 H31 Q35 13 35 17 V23 Q35 27 31 27 H9 Q5 27 5 23 V17 Q5 13 9 13 Z",
       "buildOpts": {
@@ -213,7 +213,7 @@
       "id": "oval",
       "name": "楕円",
       "size": "幅26×高さ13cm",
-      "basePrice": 18700,
+      "basePrice": 24200,
       "priceLabel": "表札（楕円）",
       "icon": "M5 20 A15 8 0 1 0 35 20 A15 8 0 1 0 5 20 Z",
       "buildOpts": {
@@ -226,7 +226,7 @@
       "id": "square",
       "name": "正方形",
       "size": "16×16cm",
-      "basePrice": 15400,
+      "basePrice": 19800,
       "priceLabel": "表札（正方形）",
       "icon": "M11 8 H29 Q32 8 32 11 V29 Q32 32 29 32 H11 Q8 32 8 29 V11 Q8 8 11 8 Z",
       "buildOpts": {
@@ -261,7 +261,7 @@
         {
           "id": "metal",
           "name": "金属",
-          "price": 6600,
+          "price": 3300,
           "buildOpts": {
             "mat": "metal"
           }
@@ -284,7 +284,7 @@
         {
           "id": "screw",
           "name": "化粧ビス",
-          "price": 0,
+          "price": 2200,
           "buildOpts": {
             "screws": true
           }
