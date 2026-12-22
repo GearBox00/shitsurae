@@ -459,14 +459,27 @@ function buildMug({ shape = 'straight', r = 4.1, h = 9.2, grip = 'round' } = {})
   pieces.push(lathe(foot, 4, true));
   pieces.push(ofPart(new THREE.CircleGeometry(R(footH) * 0.82, 48).rotateX(Math.PI / 2), 4));
   // 持ち手（+X 側）。丸は輪の一部、角は角の丸い四角の道
-  const x0 = R(h * 0.75) - 0.2, x1 = R(h * 0.28) - 0.2, ytop = h * 0.78, ybot = h * 0.28;
+  // 付け根は本体へ向けて太く広げ、端の輪は本体の丸みに沿わせて壁の厚みの中に収める（同じ太さのまま刺すと、浮いて見える）
+  const ytop = h * 0.78, ybot = h * 0.28, x0 = R(ytop) - 0.2, x1 = R(ybot) - 0.2;
   const pts = grip === 'square'
     ? [[x0, ytop], [x0 + 1.4, ytop + 0.1], [x0 + 2.6, ytop - 0.5], [x0 + 2.8, (ytop + ybot) / 2], [x1 + 2.7, ybot + 0.5], [x1 + 1.4, ybot - 0.1], [x1, ybot]]
     : [[x0, ytop], [x0 + 1.6, ytop + 0.4], [x0 + 3.0, (ytop + ybot) / 2 + 0.6], [x1 + 2.8, ybot + 0.3], [x1 + 1.0, ybot - 0.2], [x1, ybot]];
   const curve = new THREE.CatmullRomCurve3(pts.map(([x, y]) => new THREE.Vector3(x, y, 0)), false, 'centripetal');
-  const handle = new THREE.TubeGeometry(curve, 40, 0.52, 12, false);
-  const hp = handle.attributes.position;
-  for (let i = 0; i < hp.count; i++) hp.setZ(i, hp.getZ(i) * 1.25);       // 少し平たい楕円の断面
+  const rings = 72, sides = 20, len = curve.getLength();
+  const handle = new THREE.TubeGeometry(curve, rings, 0.52, sides, false);
+  const hp = handle.attributes.position, mid = new THREE.Vector3();
+  const shift = [0, rings].map(() => []);          // 端の輪を壁の中へ寄せる量。付け根に近い輪ほど一緒に動かして、折れ目を出さない
+  const ease = x => { const t = Math.max(0, 1 - x); return t * t * (3 - 2 * t); };
+  for (const i of [0, rings, ...Array(rings - 1).keys()].map((v, n) => (n < 2 ? v : v + 1))) {
+    curve.getPointAt(i / rings, mid);
+    const d = Math.min(i, rings - i) * len / rings, e = i < rings / 2 ? 0 : 1, k = 1 + 0.4 * ease(d / 1.3);
+    for (let j = 0; j <= sides; j++) {
+      const n = i * (sides + 1) + j, y = mid.y + (hp.getY(n) - mid.y) * k, z = hp.getZ(n) * k * 1.25;     // 少し平たい楕円の断面
+      const x = mid.x + (hp.getX(n) - mid.x) * k;
+      if (d === 0) shift[e][j] = Math.sqrt((R(y) - 0.2) ** 2 - z * z) - x;
+      hp.setXYZ(n, x + shift[e][j] * ease(d / 1.0), y, z);
+    }
+  }
   handle.computeVertexNormals();
   pieces.push(ofPart(handle, 2));
   return finish(pieces, ['crackle', 'crackle', 'crackle', 'crackle', 'fine']);
@@ -586,14 +599,17 @@ function buildRandoseru({ strap = 'std' } = {}) {
   const zb = -D / 2 + 3, zf = (D - 2) / 2 - 1 + 0.5, yt = H + 0.5, yb = 3.5;
   // 本体：横顔（背・底・前・かぶせと同じ丸みの肩）を幅の方向へ押し出した形。角は少し丸める
   {
-    const zB = -D / 2 + 0.6, zF = zf - 0.15, yT = yt - 0.2, r = R - 0.15, bv = 1.2;
+    // 角を丸める分（bs）だけ外へふくらむので、その分を引いておく。前と上は、かぶせの裏側のすぐ内側に収める
+    // （引かないと本体がかぶせより前に出て、かぶせの色が見えない）。背と底は背当てや床に届く位置
+    const bv = 1.2, bs = 0.35;
+    const zB = -D / 2 - 0.12 + bs, yB = -0.72 + bs, zF = zf - bs, yT = yt - bs, r = R - bs;
     const prof = new THREE.Shape();
-    prof.moveTo(zB, 0.8); prof.quadraticCurveTo(zB, 0, zB + 0.8, 0);
-    prof.lineTo(zF - 1.2, 0); prof.quadraticCurveTo(zF, 0, zF, 1.2);
+    prof.moveTo(zB, yB + 0.8); prof.quadraticCurveTo(zB, yB, zB + 0.8, yB);
+    prof.lineTo(zF - 1.2, yB); prof.quadraticCurveTo(zF, yB, zF, yB + 1.2);
     prof.lineTo(zF, yT - r); prof.absarc(zF - r, yT - r, r, 0, Math.PI / 2, false);
-    prof.lineTo(zB + 0.8, yT); prof.quadraticCurveTo(zB, yT, zB, yT - 0.8); prof.lineTo(zB, 0.8);
+    prof.lineTo(zB + 0.8, yT); prof.quadraticCurveTo(zB, yT, zB, yT - 0.8); prof.lineTo(zB, yB + 0.8);
     const depth = W - 2 * bv;
-    const g = new THREE.ExtrudeGeometry(prof, { depth, bevelEnabled: true, bevelThickness: bv, bevelSize: bv * 0.6, bevelSegments: 3, curveSegments: 24 });
+    const g = new THREE.ExtrudeGeometry(prof, { depth, bevelEnabled: true, bevelThickness: bv, bevelSize: bs, bevelSegments: 3, curveSegments: 24 });
     // 押し出しの向き（Z）を幅（X）に入れ替える。軸を入れ替えると面の表裏が逆になるので、三角形の向きも戻す
     const gp = g.attributes.position, guv = g.attributes.uv;
     for (let i = 0; i < gp.count; i++) {
